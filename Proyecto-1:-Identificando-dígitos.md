@@ -138,7 +138,7 @@ def inference(trained_model, X_val):
 
     return preds
 ```
-## Análisis de resultados
+# Análisis de resultados
 Antes de observar los resultados, se puede definir cada metodo, asi como la expectativa general. Cada metodo es de aprendizaje supervisado.
 * Regresión Logística
   * Es un modelo simple y eficiente que puede ser adecuado para problemas de clasificación binaria, donde cada dígito se clasifica como "presente" o "ausente".
@@ -163,3 +163,34 @@ Antes de observar los resultados, se puede definir cada metodo, asi como la expe
 * Bayes Ingenuo
   * Es un modelo que se basa en el teorema de Bayes para calcular la probabilidad de que una instancia pertenezca a una clase.
   * Este podria ser efectivo y rapido de entrenar.
+## Datos de validación en baja dimensionalidad
+Se gráfican los datos:
+```
+def vis_low_dim(data_val, preds, model_type):
+    fig, ax = plt.subplots(1, 1, figsize=(4,4))
+    fig.suptitle(f"Puntos clasificados {model_type} (2 dimensiones)")
+
+    # Buscamos la cantidad de grupos que hay en los datos de validación
+    groups = np.unique(preds)
+    n_groups = len(groups)
+    # Graficamos los datos, con un color diferente para cada clase/grupo
+    print(f"Datos {data_val.shape}, predicciones {preds.shape}, clases/grupos {n_groups}")
+
+    # TODO: Reduce los datos de VALIDACIÓN data_val a dos dimensiones para poder visualizarlos
+    reduced_data = TSNE(n_components=2).fit_transform(data_val)
+    for g in groups:
+        # TODO: Grafica los datos de VALIDACIÓN reducidos (reduced_data.shape = (N, 2))
+        # Tal que grafiques aquellos que correspondan al grupo/clase group
+        # Investiga plt.scatter, np.where o cómo filtrar arreglos dada una condición booleana
+        plot_data = reduced_data[preds == g]
+        ax.scatter(plot_data[:, 0], plot_data[:, 1], label=f"Grupo {g}")
+        ...
+    fig.show()
+    fig.legend()
+
+modelo = trained_models["logistic_regression"]
+# Llamamos a inferencia de tu modelo
+for model_type, modelo in trained_models.items():
+    preds = inference(modelo, data_val)
+    vis_low_dim(data_val, preds, model_type)
+```
