@@ -77,7 +77,11 @@ Mas adelante se explicaran mas a fondo estos modelos, asi como las expectativas 
 Se normalizaran los datos para asegurar la precision e integridad de estos.
 ## Entrenamiento
 Primero, encontramos los valores de normalización.
-```scaler = StandardScaler()
-scaler.fit(data_train)```
+```
+scaler = StandardScaler()
+scaler.fit(data_train)
+```
 Despues, se normalizan los datos de entrenamiento.
-```data = scaler.transform(X)```
+```
+data = scaler.transform(X)
+```
