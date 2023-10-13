@@ -194,3 +194,6 @@ for model_type, modelo in trained_models.items():
     preds = inference(modelo, data_val)
     vis_low_dim(data_val, preds, model_type)
 ```
+Se obtuvieron las siguientes gráficas:
+### Regresión Logística
+![](https://i.ibb.co/KNpxDLt/logisticreg.png)
