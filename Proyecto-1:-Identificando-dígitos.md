@@ -81,7 +81,37 @@ Primero, encontramos los valores de normalización.
 scaler = StandardScaler()
 scaler.fit(data_train)
 ```
-Despues, se normalizan los datos de entrenamiento.
+Despues, entramos al metodo de train, donde se entrenara cada modelo. Lo primero que hacemos es normalizar los datos:
 ```
-data = scaler.transform(X)
+def train(X, label, model_type:str):
+      data = scaler.transform(X)
+```
+Despues, se entrena cada modelo dependiendo del valor de la variabe "model_type", y despues se regresa:
+```
+if model_type == "logistic_regression":
+        estimator = LogisticRegression().fit(data, label)
+    elif model_type == "random_forest":
+        estimator = RandomForestClassifier().fit(data, label)
+    elif model_type == "svm":  
+        param_grid = {'C': [0.1, 1, 10, 100], 'kernel': ['linear', 'rbf']} #con estos parametros encontre que jala mejor
+        grid_search = GridSearchCV(SVC(), param_grid, cv=5)
+        grid_search.fit(data, label)
+        estimator = grid_search.best_estimator_
+    elif model_type == "decision_tree":
+        param_grid = {'max_depth':[5, 10, 15, 20], 'min_samples_split': [2, 5, 10, 20], 'criterion': ['gini', 'entropy']}
+        grid_search = GridSearchCV(DecisionTreeClassifier(), param_grid, cv=5)
+        grid_search.fit(data, label)
+        estimator = grid_search.best_estimator_
+    elif model_type == "knn":
+        estimator = KNeighborsClassifier().fit(data, label)
+    elif model_type == "gbm":
+        estimator = GradientBoostingClassifier().fit(data, label)
+    elif model_type == "naive_bayes":
+        param_grid = {'var_smoothing': [1e-9, 1e-8, 1e-7, 1e-6, 1e-5]}
+        grid_search = GridSearchCV(GaussianNB(), param_grid, cv=5)
+        grid_search.fit(data, label)
+        estimator = grid_search.best_estimator_
+    else:
+        raise ValueError("Invalid model_type")
+    return estimator
 ```
