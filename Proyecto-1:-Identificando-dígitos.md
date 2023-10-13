@@ -11,7 +11,26 @@ En este proyecto se utilizaran 7 diferentes metodos de agrupamiento para resolve
 Para el problema se hara uso del Digits Dataset. Tambien se usaran metodos de reduccion de dimensionalidad para visualizar el dataset.
 
 # Sección 1: Análisis de datos
-Primeramente, se cargan los datos del dataset para separarlos en entrenamiento y validación. Con esto, podemos notar que cada elemento cuenta con 64 variables (cada uno correspondiendo a un pixel, siendo una imagen de 8x8). 64 variables son demasiadas para visualizar adecuadamente, por lo que se hara uso de metodos de reducción de dimensionalidad.
+Primeramente, se cargan los datos del dataset para separarlos en entrenamiento y validación. 
+```
+# Cargamos nuestros datos y los separamos en entrenamiento y validación
+data, labels = load_digits(return_X_y=True)
+data_train, data_val, target_train, target_val = train_test_split(
+    data, 
+    labels, 
+    test_size=0.25
+)
+print(f"Imágenes en rango {np.max(data)}, {np.min(data)}")
+
+# Entrenamiento
+(n_samples, n_features), n_digits = data_train.shape, np.unique(target_train).size
+print(f"# Dígitos: {n_digits}; # Muestras de entrenamiento: {n_samples}; # Variables {n_features}")
+
+# Validación
+(n_samples, n_features), n_digits = data_val.shape, np.unique(target_val).size
+print(f"# Dígitos: {n_digits}; # Muestras de validación: {n_samples}; # Variables {n_features}")
+```
+Con esto, podemos notar que cada elemento cuenta con 64 variables (cada uno correspondiendo a un pixel, siendo una imagen de 8x8). 64 variables son demasiadas para visualizar adecuadamente, por lo que se hara uso de metodos de reducción de dimensionalidad.
 ## Reducción de dimensionalidad
 Para comprender las variables de cada elemento, haremos uso de los metodos PCA y TSNE para reducir la dimensionalidad a solo 2 variables.
 ```
