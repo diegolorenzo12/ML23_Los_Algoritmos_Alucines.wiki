@@ -16,7 +16,6 @@ Primeramente, se cargan los datos del dataset para separarlos en entrenamiento y
 Para comprender las variables de cada elemento, haremos uso de los metodos PCA y TSNE para reducir la dimensionalidad a solo 2 variables.
 `TSNE
 reduced_data_tsne = TSNE(n_components=2).fit_transform(data_val)
-
 PCA
 reduced_data_PCA = PCA(n_components=2).fit_transform(data_val)
 `
