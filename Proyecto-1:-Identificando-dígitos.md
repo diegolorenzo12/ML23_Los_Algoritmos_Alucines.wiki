@@ -51,14 +51,14 @@ Con las gráficas, se pueden responder las siguientes preguntas:
 * #### **¿Cual método de reducción de dimensionalidad funciona mejor en este caso?**
 
 TSNE.
-* ###  **¿Que puedes deducir de esta imagen?**
+* ####  **¿Que puedes deducir de esta imagen?**
 
 Se puede observar que TSNE logro agrupar las clases de una manera mas efectiva y facil de visualizar que PCA, ya que PCA tiene grupos que, aunque sean discernibles, se pueden observar varios valores atípicos y grupos menos densos.
-* ###  **¿Qué representa cada color en este caso?**
+* ####  **¿Qué representa cada color en este caso?**
 
 Cada color representa un grupo o clase de elementos dentro del dataset, que en este caso específico representa los números del 0 al 9.
 
-# Entrenamiento
+# Implementación
 En esta sección, se utilizaran los datos de training asi como sus respectivas etiquetas para entrenar a los distintos modelos. El entrenamiento que se llevara a cabo cuenta con las siguientes características:
 ### Baja dimensionalidad
 * Se decidio utilizar baja dimensionalidad para el entrenamiento de datos ya que no hay muchas variaciones sutiles o detalles finos, por lo que la baja dimensionalidad puede representar los datos de manera adecuada. De esta manera, tambien podemos evitar el sobreajuste, y tener un rendimiento mas alto en los modelos.
@@ -66,12 +66,12 @@ En esta sección, se utilizaran los datos de training asi como sus respectivas e
 ### Modelos
 Se decidio usar 7 modelos diferentes, los cuales son los siguientes:
 * Regresión Logística
-  * Es un modelo simple y eficiente que puede ser adecuado para problemas de clasificación binaria, donde cada dígito se clasifica como "presente" o "ausente".
-  * Es rápido de entrenar y puede manejar grandes conjuntos de datos.
-  * Proporciona una interpretación probabilística de las predicciones.
-* Random Forest
 * SVM
 * Árbol de decisiones
 * KNN
 * GBM
 * Bayes Ingenuo
+
+Mas adelante se explicaran mas a fondo estos modelos, asi como las expectativas de su rendimiento en este caso específico.
+### Procesamiento
+Se normalizaran los datos para asegurar la precision e integridad de estos.
