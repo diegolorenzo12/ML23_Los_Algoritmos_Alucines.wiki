@@ -24,5 +24,6 @@ reduced_data_PCA = PCA(n_components=2).fit_transform(data_val)
 
 Despues, utilizando las dos variables reducidas, graficamos ambos metodos para visualizarlos. Se obtuvieron los siguientes resultados:
 
-![](https://i.ibb.co/M6LB6GW/dimres.png)
-*image_caption*
+| ![](https://i.ibb.co/M6LB6GW/dimres.png) |
+|:--:|
+| En estas gráficas se puede observar la manera en la que los metodos PCA y TSNE reducen la dimensionalidad a solo 2 variables, donde cada color representa un grupo o clase. En TSNE se pueden observar grupos densos y discernibles, mientras que en PCA son grupos dispersos y ruidosos. |
