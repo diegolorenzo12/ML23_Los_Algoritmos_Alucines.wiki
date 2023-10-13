@@ -45,4 +45,12 @@ Despues, utilizando las dos variables reducidas, graficamos ambos metodos para v
 
 | ![](https://i.ibb.co/M6LB6GW/dimres.png) |
 |:--:|
-| En estas gráficas se puede observar la manera en la que los metodos PCA y TSNE reducen la dimensionalidad a solo 2 variables, donde cada color representa un grupo o clase. En TSNE se pueden observar grupos densos y discernibles, mientras que en PCA son grupos dispersos y ruidosos. |
+| En estas gráficas se pueden observar la manera en la que los metodos PCA y TSNE reducen la dimensionalidad a solo 2 variables, donde cada color representa un grupo o clase. En TSNE se pueden observar grupos densos y discernibles, mientras que en PCA son grupos dispersos y ruidosos. |
+
+Con las gráficas, se pueden responder las siguientes preguntas:
+* **¿Cual método de reducción de dimensionalidad funciona mejor en este caso?**
+TSNE.
+* **¿Que puedes deducir de esta imagen?**
+Se puede observar que TSNE logro agrupar las clases de una manera mas efectiva y facil de visualizar que PCA, ya que PCA tiene grupos que, aunque sean discernibles, se pueden observar varios valores atípicos y grupos menos densos.
+* **¿Qué representa cada color en este caso?**
+Cada color representa un grupo o clase de elementos dentro del dataset, que en este caso específico representa los números del 0 al 9.
