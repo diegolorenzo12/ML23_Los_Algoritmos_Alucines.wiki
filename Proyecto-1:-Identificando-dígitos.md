@@ -57,3 +57,5 @@ Se puede observar que TSNE logro agrupar las clases de una manera mas efectiva y
 * ###  **¿Qué representa cada color en este caso?**
 
 Cada color representa un grupo o clase de elementos dentro del dataset, que en este caso específico representa los números del 0 al 9.
+
+Al observar los resultados, se decidio que se usara TSNE para la reducción de dimensionalidad en este caso específico.
