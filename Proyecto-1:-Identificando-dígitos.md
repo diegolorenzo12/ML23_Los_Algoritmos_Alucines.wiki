@@ -76,7 +76,18 @@ Mas adelante se explicaran mas a fondo estos modelos, asi como las expectativas 
 ### Procesamiento
 Se normalizaran los datos para asegurar la precision e integridad de estos.
 ## Entrenamiento
-Primero, encontramos los valores de normalización.
+Primero se necesitan importar las clases requeridas para cada modelo: 
+```
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+from sklearn.svm import SVC  
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.naive_bayes import GaussianNB
+from sklearn.model_selection import GridSearchCV
+```
+Despues, encontramos los valores de normalización.
 ```
 scaler = StandardScaler()
 scaler.fit(data_train)
@@ -93,7 +104,7 @@ if model_type == "logistic_regression":
     elif model_type == "random_forest":
         estimator = RandomForestClassifier().fit(data, label)
     elif model_type == "svm":  
-        param_grid = {'C': [0.1, 1, 10, 100], 'kernel': ['linear', 'rbf']} #con estos parametros encontre que jala mejor
+        param_grid = {'C': [0.1, 1, 10, 100], 'kernel': ['linear', 'rbf']} 
         grid_search = GridSearchCV(SVC(), param_grid, cv=5)
         grid_search.fit(data, label)
         estimator = grid_search.best_estimator_
@@ -115,3 +126,4 @@ if model_type == "logistic_regression":
         raise ValueError("Invalid model_type")
     return estimator
 ```
+Despues, se define el metodo de inference:
