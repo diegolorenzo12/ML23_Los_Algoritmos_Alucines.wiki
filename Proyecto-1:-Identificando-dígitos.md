@@ -209,3 +209,26 @@ Se obtuvieron las siguientes gráficas:
 ![](https://i.ibb.co/DpKJq1y/gbm.png)
 ### Bayes Ingenuo
 ![](https://i.ibb.co/LpGKXQP/naivebayes.png)
+
+* **¿Que representa cada color en las imagenes?**
+
+Las clases o grupos, que serian los digitos.
+* **Dada la imagen, ¿Parece que el modelo entrenado ha aprendido algo con sentido? Explica tu razonamiento.**
+
+Se podria decir que todos los modelos aprendieron algo con sentido y logico, ya que en cada una de las graficas, se puede inferir como es que cada modelo decidio agrupar las clases, y tambien se puede observar que en para todos el proceso es efectivo de una manera u otra.
+## Visualizar imagenes en cada grupo/clase
+Utilizando el metodo de inferencia definido anteriormente, se grafican las imagenes con los valores del dataset y se demuestran los resultados obtenidos de cada modelo, "Pred" siendo el resultado del modelo, y "GT" siendo la etiqueta respectiva del dato.
+### Regresión Logística
+![](https://i.ibb.co/QNHm21p/logisticreg.png)
+### Random Forest
+![](https://i.ibb.co/nwCBzWX/randomforest.png)
+### SVM
+![](https://i.ibb.co/JjnN6tV/svm.png)
+### Árbol de decisiones
+![](https://i.ibb.co/JsX6WTj/decisiontree.png)
+### KNN
+![](https://i.ibb.co/q5HFMhh/knn.png)
+### GBM
+![](https://i.ibb.co/nC1k13q/gbm.png)
+### Bayes Ingenuo
+![](https://i.ibb.co/Tvvp6Rk/naive-bayes.png)
