@@ -14,9 +14,11 @@ Para el problema se hara uso del Digits Dataset. Tambien se usaran metodos de re
 Primeramente, se cargan los datos del dataset para separarlos en entrenamiento y validación. Con esto, podemos notar que cada elemento cuenta con 64 variables (cada uno correspondiendo a un pixel, siendo una imagen de 8x8). 64 variables son demasiadas para visualizar adecuadamente, por lo que se hara uso de metodos de reducción de dimensionalidad.
 ## Reducción de dimensionalidad
 Para comprender las variables de cada elemento, haremos uso de los metodos PCA y TSNE para reducir la dimensionalidad a solo 2 variables.
-`TSNE
+```
+# TSNE
 reduced_data_tsne = TSNE(n_components=2).fit_transform(data_val)
-PCA
+
+# PCA
 reduced_data_PCA = PCA(n_components=2).fit_transform(data_val)
-`
+```
 
