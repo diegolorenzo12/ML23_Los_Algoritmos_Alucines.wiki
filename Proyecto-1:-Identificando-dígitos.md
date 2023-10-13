@@ -25,3 +25,4 @@ reduced_data_PCA = PCA(n_components=2).fit_transform(data_val)
 Despues, utilizando las dos variables reducidas, graficamos ambos metodos para visualizarlos. Se obtuvieron los siguientes resultados:
 
 ![](https://i.ibb.co/M6LB6GW/dimres.png)
+*image_caption*
