@@ -197,3 +197,15 @@ for model_type, modelo in trained_models.items():
 Se obtuvieron las siguientes gráficas:
 ### Regresión Logística
 ![](https://i.ibb.co/KNpxDLt/logisticreg.png)
+### Random Forest
+![](https://i.ibb.co/cQv4DDh/randomforest.png)
+### SVM
+![](https://i.ibb.co/nsTB8Hp/svm.png)
+### Árbol de decisiones
+![](https://i.ibb.co/7tdWjDn/decisiontree.png)
+### KNN
+![](https://i.ibb.co/qFzY5WF/knn.png)
+### GBM
+![](https://i.ibb.co/DpKJq1y/gbm.png)
+### Bayes Ingenuo
+![](https://i.ibb.co/LpGKXQP/naivebayes.png)
