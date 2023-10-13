@@ -61,7 +61,7 @@ Cada color representa un grupo o clase de elementos dentro del dataset, que en e
 # Implementación
 En esta sección, se utilizaran los datos de training asi como sus respectivas etiquetas para entrenar a los distintos modelos. El entrenamiento que se llevara a cabo cuenta con las siguientes características:
 ### Baja dimensionalidad
-* Se decidio utilizar baja dimensionalidad para el entrenamiento de datos ya que no hay muchas variaciones sutiles o detalles finos, por lo que la baja dimensionalidad puede representar los datos de manera adecuada. De esta manera, tambien podemos evitar el sobreajuste, y tener un rendimiento mas alto en los modelos.
+* Se decidio utilizar baja dimensionalidad para el entrenamiento de datos ya que no hay muchas variaciones sutiles o detalles finos, por lo que la baja dimensionalidad puede representar los datos de manera adecuada. De esta manera, tambien podemos evitar el sobreajuste, y tener un rendimiento mas alto en los modelos. Se redujo la dimensionalidad con TSNE.
 
 ### Modelos
 Se decidio usar 7 modelos diferentes, los cuales son los siguientes:
