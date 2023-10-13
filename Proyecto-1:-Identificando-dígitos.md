@@ -7,6 +7,7 @@ En este proyecto se utilizaran 7 diferentes metodos de agrupamiento para resolve
 * KNN
 * GBM
 * Bayes Ingenuo
+
 Para el problema se hara uso del Digits Dataset. Tambien se usaran metodos de reduccion de dimensionalidad para visualizar el dataset.
 
 # Sección 1: Análisis de datos
