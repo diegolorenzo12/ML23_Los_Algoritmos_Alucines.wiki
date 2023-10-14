@@ -232,3 +232,27 @@ Utilizando el metodo de inferencia definido anteriormente, se grafican las image
 ![](https://i.ibb.co/nC1k13q/gbm.png)
 ### Bayes Ingenuo
 ![](https://i.ibb.co/Tvvp6Rk/naive-bayes.png)
+
+## Comparar rendimento de distintos modelos
+En esta seccion se verificara la precisión de cada modelo, utilizando el siguiente código:
+```
+from sklearn import metrics
+from sklearn.metrics import accuracy_score
+
+for name, trained_model in trained_models.items():
+    preds = inference(trained_model, data_val)
+    score = accuracy_score(target_val, preds)
+    print(f"Modelo {name}: {score}")
+```
+Los resultados obtenidos fueron los siguientes:
+![](https://i.ibb.co/jg7Rfjr/prec.png)
+* **¿Funcionó mejor entrenar en alta o baja dimensionalidad?**
+Baja dimensionalidad, gracias al uso de TSNE.
+* **¿Funcionó mejor usar un método de aprendizaje supervisado o no supervisado?**
+No se hizo uso de métodos de aprendizaje no supervisado. Sin embargo, ya que el dataset cuenta con etiquetas, se podría decir que es mejor utilizar metodos de aprendizaje supervisado.
+* **¿Probaste algún método de preprocesamiento distinto?**
+No.
+* **¿Funcionó mejor usar imágenes normalizadas o no normalizadas?**
+Normalizadas, ya que estandariza la información de manera que los modelos pueden utilizarla mejor.
+# Conclusión
+Para concluir, se puede decir que el uso de la reducción de dimensionalidad con TSNE fue bastante util para varios de los metodos, ya que estos sirven de manera mas efectiva en datasets que tienen elementos con menos variables. Sin embargo, esto implico sacrificar la complejidad en la que se enfocan algunos otros metodos, por lo que puede ser que estos no hayan sido tan efectivos como hubieran sido en alta dimensionalidad. De igual manera, se puede analizar que los metodos mas complejos, como SVM, Random Forest, y KNN, fueron los que mejor rendimiento tuvieron.
