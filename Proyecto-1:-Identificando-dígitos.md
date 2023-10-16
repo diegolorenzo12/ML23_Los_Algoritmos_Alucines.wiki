@@ -60,8 +60,6 @@ Cada color representa un grupo o clase de elementos dentro del dataset, que en e
 
 # Implementación
 En esta sección, se utilizaran los datos de training asi como sus respectivas etiquetas para entrenar a los distintos modelos. El entrenamiento que se llevara a cabo cuenta con las siguientes características:
-### Baja dimensionalidad
-* Se decidio utilizar baja dimensionalidad para visualizar los datos, ya que la baja dimensionalidad puede representar los datos de manera adecuada. Esto se hace con TSNE.
 
 ### Modelos
 Se decidio usar 7 modelos diferentes, los cuales son los siguientes:
@@ -141,13 +139,12 @@ def inference(trained_model, X_val):
 # Análisis de resultados
 Antes de observar los resultados, se puede definir cada metodo, asi como la expectativa general. Cada metodo es de aprendizaje supervisado.
 * Regresión Logística
-  * Es un modelo simple y eficiente que puede ser adecuado para problemas de clasificación binaria, donde cada dígito se clasifica como "presente" o "ausente".
+  * Es un modelo simple y eficiente que puede ser adecuado para problemas de clasificación binaria, incluso en alta dimensionalidad.
   * Es rápido de entrenar y puede manejar grandes conjuntos de datos.
-  * En este caso, puede capturar fácilmente las relaciones entre los píxeles y realizar predicciones rápidas, ya que se redujo la dimensionalidad, aunque su simplicidad podría significar que no funcione tan bien.
+  * Es posible que su rendimiento no sea tan bueno como en problemas de baja dimensionalidad.
 * Random Forest
   * Random Forest es un conjunto de árboles de decisión que se entrenan utilizando el método de "ensamble". Cada árbol se entrena con una muestra aleatoria de datos
-  * Aunque Random Forest puede manejar problemas de baja dimensionalidad, este sirve mas para capturar relaciones complejas en los datos, lo cual no puede no ser completamente aprovechado en este caso.
-  * De igual manera, es probable que tenga buen rendimiento.
+  * Random Forest sirve para capturar relaciones complejas en los datos, lo cual puede ser conveniente en este caso. Es probable que tenga buen rendimiento.
 * SVM
   * Encuentra un hiperplano óptimo en el espacio de características que mejor separa las diferentes clases.
   * SVM puede funcionar bien, ya que puede capturar las relaciones importantes sin importar el nivel de la dimensionalidad.
@@ -159,7 +156,7 @@ Antes de observar los resultados, se puede definir cada metodo, asi como la expe
   * Ya que los digitos se agrupan bastante cerca, este metodo podria ser muy efectivo, aunque si habria la posibilidad de unos errores.
 * GBM
   * GBM es un conjunto de modelos de aprendizaje débil que se combinan para formar un modelo más fuerte. Cada modelo se entrena para corregir los errores del modelo anterior.
-  * Podra dar buenos resultados, aunque GBM seria mas adecuado en un problema mas complejo.
+  * Podra dar buenos resultados gracias a que sirve en problemas complejos, pero puede existir el riesgo de sobreajuste.
 * Bayes Ingenuo
   * Es un modelo que se basa en el teorema de Bayes para calcular la probabilidad de que una instancia pertenezca a una clase.
   * Este podria ser efectivo y rapido de entrenar.
